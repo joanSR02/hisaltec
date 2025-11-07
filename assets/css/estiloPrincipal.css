@@ -1,0 +1,57 @@
+body{
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+header{
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+.contenedorMenu{
+    width: 95%;
+    max-width: 1250px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+.menuNavegacion{
+    display: flex;
+    justify-content: center;
+    width: 100%;
+    background-color: var(--color-primario);
+    background-color: var(--color-menu_navegacion);
+    transition: all 0.25s ease-in-out;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+}
+.menuNavegacion ul{
+    list-style: none; 
+    display: flex; 
+    justify-content: center;
+    margin: 0;
+    padding: 0.5rem 0;
+    gap: 1rem;
+}
+.menuNavegacion ul li a{
+    text-decoration: none;/* Quitar subrayado */
+    color: var(--color-texto-menu_navegacion);
+    font-weight: bold; /* Texto en negrita */
+    font-size: medium;
+    position: relative;/*es para que tenga una base cada que paso sobre el elemento a*/
+}
+.menuNavegacion nav ul li a::after{
+    content: " ";/* es para crear un elemento extra */
+    width: 0;/* ancho inicial del elemento extra */
+    height: 3px;
+    background-color: rgb(151,194,30);
+    position: absolute;/* para posicionarlo respecto al elemento padre */
+    bottom: 0;
+    right: 50%;
+    transition: width .4s ease-in-out, right .4s ease-in-out;
+}
+.menuNavegacion nav ul li a:hover:after{
+    width: 100%;
+    right: 0;
+}
